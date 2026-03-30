@@ -1,0 +1,1914 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A Task Manager: minimalist, single-file, offline localStorage based, jira-like, backed by a Markdown file.">
+    <meta name="keywords" content="task manager, kanban, list, backlog, markdown, single-file, productivity, localstorage, browser-based, offline, jira-like">
+    <meta name="author" content="Hermes Junior">
+    <meta property="og:title" content="Taskman | Markdown LocalStorage Task Manager">
+    <meta property="og:description" content="Single-file, dependency-free Kanban and List task board.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://ohermesjunior.github.io/tasks">
+    <meta property="og:image" content="https://ohermesjunior.github.io/tasks/showcase/main.png">
+    <title>Taskman</title>
+    <link rel="icon"
+        href="data:image/png;base64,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" />
+    <!-- Give myself the luxury of a pretty font, ad-block can disable it -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Variables & Reset */
+        :root {
+            --bg: #0f172a;
+            --surface: #1e293b;
+            --surface-hover: #334155;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --primary: #3b82f6;
+            --primary-hover: #2563eb;
+            --danger: #ef4444;
+            --success: #10b981;
+            --radius: 8px;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+
+        body.light-theme {
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --surface-hover: #f1f5f9;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* Header */
+        header {
+            padding: 1rem 2rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--surface);
+        }
+
+        .project-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            cursor: pointer;
+            padding: 0.25rem 0.5rem;
+            border-radius: var(--radius);
+            border: 1px solid transparent;
+            outline: none;
+            transition: background 0.2s;
+        }
+
+        .project-title:hover {
+            border-color: var(--border);
+            background: var(--surface-hover);
+        }
+
+        .project-title:focus {
+            background: var(--surface);
+            box-shadow: 0 0 0 2px var(--primary);
+        }
+
+        .header-controls {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        button {
+            background: var(--surface-hover);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius);
+            font-family: inherit;
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        button:hover {
+            border-color: var(--text-muted);
+        }
+
+        button.primary {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #ffffff;
+        }
+
+        button.primary:hover {
+            background: var(--primary-hover);
+        }
+
+        button.danger {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+            border-color: transparent;
+        }
+
+        button.danger:hover {
+            background: var(--danger);
+            color: white;
+        }
+
+        .view-toggle {
+            display: flex;
+            background: var(--surface-hover);
+            border-radius: var(--radius);
+            padding: 0.25rem;
+        }
+
+        .view-toggle button {
+            border: none;
+            background: transparent;
+            padding: 0.5rem 1rem;
+        }
+
+        .view-toggle button.active {
+            background: var(--surface);
+            box-shadow: var(--shadow);
+        }
+
+        /* Controls Bar */
+        .controls-bar {
+            padding: 1rem 2rem;
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+        }
+
+        input,
+        textarea {
+            background: var(--surface);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius);
+            font-family: inherit;
+            font-size: 0.875rem;
+            outline: none;
+        }
+
+        input:focus,
+        textarea:focus {
+            border-color: var(--primary);
+        }
+
+        .search-input {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        /* Main Workspace */
+        .workspace {
+            flex: 1;
+            overflow: auto;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        /* Kanban Layout */
+        .kanban-board {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .kanban-group-header {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .editable-text {
+            cursor: pointer;
+            padding: 0.25rem 0.5rem;
+            border-radius: var(--radius);
+            border: 1px solid transparent;
+            outline: none;
+            transition: background 0.2s;
+        }
+
+        .editable-text:hover {
+            border-color: var(--border);
+            background: var(--surface-hover);
+        }
+
+        .editable-text:focus {
+            background: var(--surface);
+            box-shadow: 0 0 0 2px var(--primary);
+        }
+
+        .kanban-columns {
+            display: flex;
+            gap: 1.5rem;
+            overflow-x: auto;
+            min-height: 200px;
+            padding-bottom: 1rem;
+        }
+
+        .kanban-column {
+            background: var(--surface);
+            min-width: 300px;
+            width: 300px;
+            border-radius: var(--radius);
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            border-left: 4px solid transparent;
+            transition: border-color 0.15s ease;
+        }
+
+        .column-header {
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+            display: flex;
+            justify-content: space-between;
+            cursor: grab;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid transparent;
+        }
+
+        .column-dragging {
+            opacity: 0.4;
+            border: 2px dashed var(--primary) !important;
+        }
+
+        .status-drag-over {
+            border-left: 4px solid var(--primary) !important;
+        }
+
+        .task-list {
+            min-height: 50px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            border: 2px solid transparent;
+            border-radius: var(--radius);
+            transition: border-color 0.15s ease;
+        }
+
+        /* List View */
+        .list-view .list-group {
+            background: var(--surface);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .list-view .task-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.75rem;
+            border-bottom: 1px solid var(--border);
+            cursor: grab;
+            transition: background 0.2s;
+        }
+
+        .list-view .task-item:last-child {
+            border-bottom: none;
+        }
+
+        .list-view .task-item:hover {
+            background: var(--surface-hover);
+            border-radius: var(--radius);
+        }
+
+        .list-view .task-item:active {
+            cursor: grabbing;
+        }
+
+        /* Task Card Elements */
+        .task-card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1rem;
+            cursor: grab;
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .task-card:hover {
+            border-color: var(--text-muted);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+        }
+
+        .task-card:active {
+            cursor: grabbing;
+        }
+
+        .task-title {
+            font-weight: 500;
+            word-break: break-word;
+            outline: none;
+            cursor: text;
+            padding: 0.1rem 0.25rem;
+            border-radius: 4px;
+            transition: background 0.2s;
+            margin: -0.1rem -0.25rem;
+            align-self: flex-start;
+        }
+
+        .list-view .task-title {
+            padding: 0.2rem 0.5rem;
+            align-self: center;
+            flex: 1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            min-width: 0;
+        }
+
+        .task-title:hover {
+            background: var(--surface-hover);
+        }
+
+        .task-title:focus {
+            background: var(--surface);
+            box-shadow: 0 0 0 2px var(--primary);
+        }
+
+        /* Inline Tags */
+        .task-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.35rem;
+            align-items: center;
+        }
+
+        .tag {
+            background: var(--surface-hover);
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            padding: 0.15rem 0.5rem;
+            border-radius: 999px;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            position: relative;
+        }
+
+        .tag.status-tag {
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: border 0.2s;
+            background: rgba(59, 130, 246, 0.15);
+            color: var(--primary);
+        }
+
+        .tag.status-tag:hover {
+            border-color: var(--primary);
+        }
+
+        .tag .remove-tag {
+            cursor: pointer;
+            opacity: 0.5;
+            font-weight: bold;
+            font-size: 0.8rem;
+        }
+
+        .tag .remove-tag:hover {
+            opacity: 1;
+            color: var(--danger);
+        }
+
+        .tag.tag-add {
+            cursor: pointer;
+            border: 1px dashed var(--text-muted);
+            background: transparent;
+            opacity: 0.6;
+        }
+
+        .tag.tag-add:hover {
+            opacity: 1;
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .inline-tag-input {
+            width: 80px;
+            font-size: 0.75rem;
+            padding: 0.15rem 0.5rem;
+            border-radius: 999px;
+            border: 1px solid var(--primary);
+        }
+
+        .task-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+        }
+
+        /* Status Dropdown System */
+        .status-dropdown-container {
+            position: relative;
+        }
+
+        .status-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            margin-top: 0.5rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.5);
+            z-index: 100;
+            min-width: 150px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            animation: fadeIn 0.15s ease-out;
+        }
+
+        .status-item {
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .status-item:hover {
+            background: var(--surface-hover);
+            color: var(--primary);
+        }
+
+        .status-divider {
+            height: 1px;
+            background: var(--border);
+            margin: 0.25rem 0;
+        }
+
+        .status-new-input {
+            padding: 0.5rem;
+            border: none;
+            border-radius: 0;
+            background: transparent;
+            font-size: 0.875rem;
+            width: 100%;
+        }
+
+        /* Progress Disclosure Ghosts */
+        .ghost-card,
+        .ghost-task-item,
+        .ghost-group {
+            color: var(--text-muted);
+            text-align: center;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s;
+            border-radius: var(--radius);
+        }
+
+        .ghost-card,
+        .ghost-task-item {
+            padding: 0.75rem;
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+        }
+
+        .ghost-card,
+        .ghost-group {
+            border: 2px dashed var(--border);
+        }
+
+        .ghost-group {
+            padding: 1.5rem;
+            font-weight: 600;
+            margin-top: 1rem;
+        }
+
+        .ghost-card:hover,
+        .ghost-task-item:hover,
+        .ghost-group:hover {
+            color: var(--primary);
+            background: rgba(59, 130, 246, 0.05);
+        }
+
+        .ghost-card:hover,
+        .ghost-group:hover {
+            border-color: var(--primary);
+        }
+
+        /* Drag UI */
+        .dragging {
+            opacity: 0.5;
+        }
+
+        .drag-over {
+            border: 2px dashed var(--primary);
+            background: rgba(59, 130, 246, 0.1);
+            border-radius: var(--radius);
+        }
+
+        .group-dragging {
+            opacity: 0.5;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 350px;
+            background: var(--surface);
+            border-left: 1px solid var(--border);
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            flex-shrink: 0;
+            overflow-y: auto;
+        }
+
+        .sidebar-header {
+            font-size: 1.25rem;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 1rem;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .filter-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-right: -0.5rem;
+        }
+
+        /* Markdown */
+        .markdown-body {
+            background: rgba(0, 0, 0, 0.05);
+            padding: 0.75rem;
+            border-radius: var(--radius);
+            font-size: 0.875rem;
+            line-height: 1.5;
+            color: var(--text-main);
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .light-theme .markdown-body {
+            background: rgba(0, 0, 0, 0.02);
+            border: 1px solid var(--border);
+        }
+
+        .markdown-body ul {
+            padding-left: 1.5rem;
+            margin: 0.5rem 0;
+        }
+
+        .markdown-body a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .markdown-body a:hover {
+            text-decoration: underline;
+        }
+
+        .markdown-body pre {
+            background: var(--surface-hover);
+            padding: 0.75rem;
+            border-radius: var(--radius);
+            overflow-x: auto;
+            margin: 0.5rem 0;
+        }
+
+        .markdown-body pre code {
+            background: transparent !important;
+            padding: 0 !important;
+            font-size: 0.875rem;
+        }
+
+        .markdown-body code {
+            background: var(--surface-hover);
+            padding: 0.1rem 0.3rem;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 0.8rem;
+        }
+
+        .markdown-body strong {
+            font-weight: 600;
+        }
+
+        /* Toasts */
+        #toast-container {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            z-index: 9999;
+            pointer-events: none;
+        }
+
+        .toast {
+            padding: 1rem 1.5rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            color: #fff;
+            animation: fadeIn 0.2s ease-out;
+            font-weight: 500;
+            font-size: 0.875rem;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div style="display: flex; align-items: center; position: relative;">
+            <div class="project-title" id="project-title-display" contenteditable="true" spellcheck="false"
+                onblur="saveProjectTitle(this.innerText)"
+                onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur();}">Project Title</div>
+            <button onclick="toggleProjectMenu(event)"
+                style="background:transparent; border:none; cursor:pointer; color:var(--text-muted); font-size:1.2rem; padding: 0 0.5rem;"
+                title="Projects Menu">▼</button>
+            <div class="status-menu hidden" id="project-menu"
+                style="position: absolute; top: 100%; left: 0; min-width: 200px; z-index: 100; margin-top: 0.5rem;">
+            </div>
+        </div>
+        <div class="header-controls">
+            <!-- GitHub Button -->
+            <a href="https://github.com/OHermesJunior/tasks" target="_blank" title="View Source on GitHub"
+                style="text-decoration: none; padding: 0.35rem 0.6rem; border-radius: var(--radius); border: 1px solid var(--border); background: transparent; color: var(--text-main); display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 500; transition: background 0.2s;">
+                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"
+                    stroke-linecap="round" stroke-linejoin="round" style="margin-right: 0.3rem;">
+                    <path
+                        d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22">
+                    </path>
+                </svg>
+                GitHub
+            </a>
+            <button id="theme-toggle" onclick="toggleTheme()" title="Toggle Dark/Light Mode">☀️</button>
+            <div class="view-toggle">
+                <button id="btn-kanban" class="active" title="Switch to Kanban View">Kanban</button>
+                <button id="btn-list" title="Switch to List View">List</button>
+            </div>
+            <button onclick="exportMarkdown()" title="Export Project as Markdown (.md)">⬇ Export MD</button>
+            <input type="file" id="file-import" accept=".md" class="hidden" onchange="handleFileImport(event)">
+            <button onclick="document.getElementById('file-import').click()"
+                title="Import Project from Markdown (.md)">⬆ Import MD</button>
+        </div>
+    </header>
+
+    <div class="app-body" style="display: flex; flex: 1; overflow: hidden;">
+        <div class="main-content" style="flex: 1; display: flex; flex-direction: column; overflow: hidden;">
+            <div class="controls-bar">
+                <input type="text" class="search-input" id="search-input"
+                    placeholder="Search tasks by title or tags...">
+                <span class="filter-label">From:</span>
+                <input type="date" id="filter-date-from" title="From Date">
+                <span class="filter-label">To:</span>
+                <input type="date" id="filter-date-to" title="To Date">
+                <input type="text" id="filter-tags" placeholder="Filter by tags (comma separated)">
+            </div>
+
+            <div class="workspace" id="workspace" onclick="closeAllStatusMenus()">
+                <!-- Dashboard dynamically rendered here -->
+            </div>
+        </div>
+
+        <!-- Sidebar Fallback for structural / destructive actions -->
+        <div class="sidebar hidden" id="sidebar" style="position: relative;">
+            <div id="sidebar-resizer"
+                style="position: absolute; left: 0; top: 0; bottom: 0; width: 4px; cursor: ew-resize; background: transparent; z-index: 10;">
+            </div>
+            <div class="sidebar-header"
+                style="align-items: flex-start; flex-direction: column; gap: 0.5rem; padding-left: 0.5rem;">
+                <div style="display: flex; justify-content: space-between; width: 100%;">
+                    <div id="sidebar-title" class="task-title" contenteditable="true" spellcheck="false"
+                        onblur="saveSidebarTitle(this.innerText)"
+                        onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur();}"
+                        style="font-size: 1.25rem; font-weight: 600; width: 100%; margin: 0; padding: 0.2rem 0.5rem; align-self: center;">
+                    </div>
+                    <button
+                        style="border:none;background:transparent;padding:0 0.5rem;font-size:1.5rem;cursor:pointer;color:var(--text-muted)"
+                        onclick="closeSidebar()">&times;</button>
+                </div>
+                <div id="sidebar-meta-tags" class="task-tags" style="width: 100%; padding: 0 0.5rem;"></div>
+            </div>
+            <div style="flex: 1; display: flex; flex-direction: column; gap: 1.5rem; overflow-y: auto;">
+                <input type="hidden" id="sidebar-task-id">
+
+                <!-- Description Field -->
+                <div style="flex: 1; display: flex; flex-direction: column; gap: 0.5rem; min-height: 200px;">
+                    <label
+                        style="font-size:0.875rem; font-weight:500; color:var(--text-muted); display:flex; justify-content:space-between;">
+                        Description
+                    </label>
+                    <div id="sidebar-desc-display" class="markdown-body" style="flex:1; overflow-y:auto; cursor:text;"
+                        onclick="toggleDescriptionEdit()" title="Click to edit"></div>
+                    <textarea id="sidebar-desc-edit" class="hidden"
+                        style="flex:1; resize:vertical; min-height:150px; font-family:monospace;"
+                        placeholder="Add description (Markdown supported)..." onblur="saveDescription()"></textarea>
+                </div>
+
+                <div>
+                    <label style="font-size:0.875rem; font-weight:500; color:var(--text-muted)">Created Date</label>
+                    <p id="sidebar-created" style="font-size:0.875rem; margin-top:0.25rem;"></p>
+                </div>
+            </div>
+            <div style="margin-top: auto;">
+                <button id="task-delete-btn" class="danger" style="width: 100%; justify-content: center;"
+                    onclick="deleteSidebarTask()">Delete Task</button>
+            </div>
+        </div>
+    </div> <!-- Close app-body -->
+
+    <!-- Toast Container -->
+    <div id="toast-container"></div>
+
+    <!-- Logic -->
+    <script>
+        // --- UTILS ---
+        function uuidv4() {
+            return "10000000-1000-4000-8000-100000000000".replace(/[018]/g, c =>
+                (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16)
+            );
+        }
+
+        const PALETTE = [
+            { c: 'var(--text-main)', bg: 'var(--surface-hover)', b: 'var(--border)' },
+            { c: '#3b82f6', bg: 'rgba(59, 130, 246, 0.15)', b: 'rgba(59, 130, 246, 0.3)' },
+            { c: '#10b981', bg: 'rgba(16, 185, 129, 0.15)', b: 'rgba(16, 185, 129, 0.3)' },
+            { c: '#f59e0b', bg: 'rgba(245, 158, 11, 0.15)', b: 'rgba(245, 158, 11, 0.3)' },
+            { c: '#8b5cf6', bg: 'rgba(139, 92, 246, 0.15)', b: 'rgba(139, 92, 246, 0.3)' },
+            { c: '#ec4899', bg: 'rgba(236, 72, 153, 0.15)', b: 'rgba(236, 72, 153, 0.3)' },
+            { c: '#ef4444', bg: 'rgba(239, 68, 68, 0.15)', b: 'rgba(239, 68, 68, 0.3)' },
+            { c: '#14b8a6', bg: 'rgba(20, 184, 166, 0.15)', b: 'rgba(20, 184, 166, 0.3)' },
+            { c: '#f97316', bg: 'rgba(249, 115, 22, 0.15)', b: 'rgba(249, 115, 22, 0.3)' },
+            { c: '#6366f1', bg: 'rgba(99, 102, 241, 0.15)', b: 'rgba(99, 102, 241, 0.3)' }
+        ];
+
+        function getTagStyle(str) {
+            if (!str) return PALETTE[3];
+            const s = str.trim().toLowerCase();
+            if (s === 'todo') return PALETTE[0];
+            if (s === 'in progress') return PALETTE[1];
+            if (s === 'done') return PALETTE[2];
+
+            if (!data.tagColors) data.tagColors = {};
+
+            if (data.tagColors[s] !== undefined) {
+                return PALETTE[data.tagColors[s]];
+            }
+
+            const counts = { 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0 };
+            Object.values(data.tagColors).forEach(idx => {
+                if (counts[idx] !== undefined) counts[idx]++;
+            });
+
+            let minCount = Infinity;
+            let chosenIndex = 3;
+            for (let i = 3; i <= 9; i++) {
+                if (counts[i] < minCount) {
+                    minCount = counts[i];
+                    chosenIndex = i;
+                }
+            }
+
+            data.tagColors[s] = chosenIndex;
+            saveData();
+            return PALETTE[chosenIndex];
+        }
+
+        function parseMarkdown(md) {
+            if (!md) return '';
+            let html = md.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+            // Extract and protect multiline code blocks
+            const codeBlocks = [];
+            html = html.replace(/```([\s\S]*?)```/g, (match, p1) => {
+                codeBlocks.push(p1);
+                return `@@@CODEBLOCK${codeBlocks.length - 1}@@@`;
+            });
+
+            // Bold
+            html = html.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+            // Italic
+            html = html.replace(/_(.*?)_/g, '<em>$1</em>');
+            html = html.replace(/\*(.*?)\*/g, '<em>$1</em>');
+            // Strikethrough
+            html = html.replace(/~(.*?)~/g, '<del>$1</del>');
+            // Monospace
+            html = html.replace(/`(.*?)`/g, '<code>$1</code>');
+            // Links
+            html = html.replace(/\[(.*?)\]\((.*?)\)/g, '<a href="$2" target="_blank">$1</a>');
+            // Unordered Lists (grouping consecutive li items to prevent pre-wrap \n gaps)
+            html = html.replace(/^\s*-\s+(.*)$/gm, '<li>$1</li>');
+            html = html.replace(/(?:<li>.*?<\/li>\n?)+/g, match => '<ul>' + match.replace(/\n/g, '') + '</ul>');
+
+            // Re-insert multiline code blocks
+            html = html.replace(/@@@CODEBLOCK(\d+)@@@/g, (match, p1) => `<pre><code>${codeBlocks[p1]}</code></pre>`);
+
+            return html;
+        }
+
+        function showToast(message, type = 'error') {
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.style.background = type === 'error' ? 'var(--danger)' : 'var(--surface)';
+            if (type !== 'error') {
+                if (document.body.classList.contains('light-theme')) toast.style.color = 'var(--text-main)';
+            }
+            toast.innerText = message;
+
+            document.getElementById('toast-container').appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.2s';
+                setTimeout(() => toast.remove(), 200);
+            }, 3000);
+        }
+
+        // --- APP STATE ---
+        let currentProjectId = null;
+        let data = null;
+        let currentView = 'kanban';
+
+        // Elements caching
+        const els = {
+            title: document.getElementById('project-title-display'),
+            workspace: document.getElementById('workspace'),
+            searchInput: document.getElementById('search-input'),
+            filterDateFrom: document.getElementById('filter-date-from'),
+            filterDateTo: document.getElementById('filter-date-to'),
+            filterTags: document.getElementById('filter-tags'),
+            btnKanban: document.getElementById('btn-kanban'),
+            btnList: document.getElementById('btn-list')
+        };
+
+        // --- PERSISTENCE & MULTI-PROJECT ---
+        function loadData() {
+            let projects = JSON.parse(localStorage.getItem('taskman-projects') || '[]');
+
+            // Determine active project
+            const tabPid = sessionStorage.getItem('taskman-tab-project');
+            const urlParams = new URLSearchParams(window.location.search);
+            const urlPid = urlParams.get('p');
+
+            if (urlPid && projects.find(p => p.id === urlPid)) {
+                currentProjectId = urlPid;
+            } else if (tabPid && projects.find(p => p.id === tabPid)) {
+                currentProjectId = tabPid;
+            } else {
+                currentProjectId = localStorage.getItem('taskman-active-project');
+                if (!projects.find(p => p.id === currentProjectId)) {
+                    currentProjectId = projects.length > 0 ? projects[0].id : null;
+                }
+            }
+
+            // Init defaults if empty
+            if (!currentProjectId) {
+                currentProjectId = uuidv4();
+                data = {
+                    title: "My Project",
+                    statuses: ["TODO", "In Progress", "Done"],
+                    groups: [{ id: uuidv4(), name: "Backlog", order: 0 }],
+                    tasks: [],
+                    tagColors: {}
+                };
+                projects.push({ id: currentProjectId, title: data.title });
+                localStorage.setItem('taskman-projects', JSON.stringify(projects));
+                saveData();
+            } else {
+                const raw = localStorage.getItem(`taskman-data-${currentProjectId}`);
+                if (raw) {
+                    data = JSON.parse(raw);
+                } else {
+                    data = {
+                        title: "Recovered Project",
+                        statuses: ["TODO", "In Progress", "Done"],
+                        groups: [{ id: uuidv4(), name: "Backlog", order: 0 }],
+                        tasks: [],
+                        tagColors: {}
+                    };
+                }
+            }
+
+            localStorage.setItem('taskman-active-project', currentProjectId);
+            sessionStorage.setItem('taskman-tab-project', currentProjectId);
+
+            if (urlPid) {
+                window.history.replaceState({}, '', window.location.pathname);
+            }
+
+            els.title.innerText = data.title;
+            document.title = `${data.title} | Tasks`;
+            render();
+        }
+
+        function saveData() {
+            if (!currentProjectId || !data) return;
+            data.groups.sort((a, b) => a.order - b.order);
+            data.tasks.sort((a, b) => a.order - b.order);
+            const jsonData = JSON.stringify(data);
+            localStorage.setItem(`taskman-data-${currentProjectId}`, jsonData);
+            // Sync with sessionStorage as requested for current project session
+            sessionStorage.setItem(`taskman-data-${currentProjectId}`, jsonData);
+        }
+
+        function toggleProjectMenu(event) {
+            const menu = document.getElementById('project-menu');
+            if (menu.classList.contains('hidden')) {
+                let projects = JSON.parse(localStorage.getItem('taskman-projects') || '[]');
+                let html = projects.map(p => `
+                    <div class="status-item" style="display: flex; align-items: center; gap: 0.5rem;" onclick="switchProject('${p.id}')">
+                        <span style="width: 1rem; color: var(--primary); font-weight: bold;">${p.id === currentProjectId ? '✓' : ''}</span>
+                        ${p.title}
+                    </div>
+                `).join('');
+                html += `
+                    <div class="status-divider"></div>
+                    <div class="status-item" onclick="createNewProject()">+ New Project</div>
+                    <div class="status-item" style="color: var(--danger)" onclick="deleteCurrentProject(this)">Delete Project</div>
+                `;
+                menu.innerHTML = html;
+                menu.classList.remove('hidden');
+
+                const closeMenu = (e) => {
+                    if (!menu.contains(e.target) && e.target !== event.target) {
+                        menu.classList.add('hidden');
+                        document.removeEventListener('click', closeMenu);
+                    }
+                };
+                setTimeout(() => document.addEventListener('click', closeMenu), 0);
+            } else {
+                menu.classList.add('hidden');
+            }
+        }
+
+        function createNewProject() {
+            const pid = uuidv4();
+            const newData = {
+                title: "New Project",
+                statuses: ["TODO", "In Progress", "Done"],
+                groups: [{ id: uuidv4(), name: "Main", order: 0 }],
+                tasks: [],
+                tagColors: {}
+            };
+            localStorage.setItem(`taskman-data-${pid}`, JSON.stringify(newData));
+
+            let projects = JSON.parse(localStorage.getItem('taskman-projects') || '[]');
+            projects.push({ id: pid, title: newData.title });
+            localStorage.setItem('taskman-projects', JSON.stringify(projects));
+
+            switchProject(pid);
+        }
+
+        function switchProject(pid) {
+            sessionStorage.setItem('taskman-tab-project', pid);
+            localStorage.setItem('taskman-active-project', pid);
+            window.location.href = window.location.pathname;
+        }
+
+        let deleteProjectTimeout;
+        function deleteCurrentProject(btn) {
+            if (btn.innerText === "Delete Project") {
+                btn.innerText = "Click to confirm delete";
+                btn.style.fontWeight = "bold";
+                deleteProjectTimeout = setTimeout(() => {
+                    btn.innerText = "Delete Project";
+                    btn.style.fontWeight = "normal";
+                }, 3000);
+                return;
+            }
+
+            clearTimeout(deleteProjectTimeout);
+            localStorage.removeItem(`taskman-data-${currentProjectId}`);
+            let projects = JSON.parse(localStorage.getItem('taskman-projects') || '[]');
+            projects = projects.filter(p => p.id !== currentProjectId);
+            localStorage.setItem('taskman-projects', JSON.stringify(projects));
+
+            window.location.href = window.location.pathname;
+        }
+
+        function saveProjectTitle(newTitle) {
+            const trimmed = newTitle.trim();
+            if (trimmed && trimmed !== data.title) {
+                data.title = trimmed;
+                document.title = `${trimmed} | Tasks`;
+                saveData();
+                updateProjectRegistryTitle(currentProjectId, trimmed);
+            } else {
+                els.title.innerText = data.title;
+            }
+        }
+
+        function updateProjectRegistryTitle(id, newTitle) {
+            let projects = JSON.parse(localStorage.getItem('taskman-projects') || '[]');
+            const p = projects.find(p => p.id === id);
+            if (p) {
+                p.title = newTitle;
+                localStorage.setItem('taskman-projects', JSON.stringify(projects));
+            }
+        }
+
+        // --- EVENT LISTENERS ---
+        els.btnKanban.addEventListener('click', () => { currentView = 'kanban'; sessionStorage.setItem('taskman-view', 'kanban'); localStorage.setItem('taskman-view', 'kanban'); updateViewToggle(); render(); });
+        els.btnList.addEventListener('click', () => { currentView = 'list'; sessionStorage.setItem('taskman-view', 'list'); localStorage.setItem('taskman-view', 'list'); updateViewToggle(); render(); });
+
+        [els.searchInput, els.filterDateFrom, els.filterDateTo, els.filterTags].forEach(el => {
+            el.addEventListener('input', render);
+        });
+
+        // Global Keyboard Shortcuts
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeSidebar();
+                closeAllStatusMenus();
+            }
+        });
+
+        // --- ACTIONS ---
+        function toggleTheme() {
+            document.body.classList.toggle('light-theme');
+            const isLight = document.body.classList.contains('light-theme');
+            const themeStr = isLight ? 'light' : 'dark';
+            sessionStorage.setItem('taskman-theme', themeStr);
+            localStorage.setItem('taskman-theme', themeStr);
+            document.getElementById('theme-toggle').innerText = isLight ? '🌙' : '☀️';
+        }
+
+        function updateViewToggle() {
+            els.btnKanban.classList.toggle('active', currentView === 'kanban');
+            els.btnList.classList.toggle('active', currentView === 'list');
+        }
+
+
+
+        // GROUPS
+        function addGroup() {
+            const newId = uuidv4();
+            data.groups.push({
+                id: newId,
+                name: "New Group",
+                order: data.groups.length
+            });
+            saveData();
+            render();
+
+            // Focus new group title automatically
+            setTimeout(() => {
+                const titleNode = document.querySelector(`.editable-text[data-group="${newId}"]`);
+                if (titleNode) {
+                    titleNode.focus();
+                    document.execCommand('selectAll', false, null);
+                }
+            }, 0);
+        }
+
+        function saveGroupName(id, newName) {
+            const group = data.groups.find(g => g.id === id);
+            if (group) {
+                if (newName && newName.trim()) {
+                    group.name = newName.trim();
+                }
+                saveData();
+                render();
+            }
+        }
+
+        let pendingDeleteGroup = null;
+        function deleteGroup(id) {
+            if (pendingDeleteGroup !== id) {
+                pendingDeleteGroup = id;
+                showToast("Click '×' again to confirm group deletion.", "info");
+                setTimeout(() => { pendingDeleteGroup = null; }, 3000);
+                return;
+            }
+
+            // Confirm delete
+            pendingDeleteGroup = null;
+            data.groups = data.groups.filter(g => g.id !== id);
+            // Rebase tasks into the first available group or null
+            const fallbackGroup = data.groups.length > 0 ? data.groups[0].id : null;
+            data.tasks.forEach(t => { if (t.groupId === id) t.groupId = fallbackGroup; });
+            saveData();
+            render();
+            showToast("Group deleted.", "info");
+        }
+
+        function moveGroupUp(id) {
+            const idx = data.groups.findIndex(g => g.id === id);
+            if (idx > 0) {
+                const temp = data.groups[idx].order;
+                data.groups[idx].order = data.groups[idx - 1].order;
+                data.groups[idx - 1].order = temp;
+                data.groups.sort((a, b) => a.order - b.order);
+                saveData(); render();
+            }
+        }
+
+        function moveGroupDown(id) {
+            const idx = data.groups.findIndex(g => g.id === id);
+            if (idx >= 0 && idx < data.groups.length - 1) {
+                const temp = data.groups[idx].order;
+                data.groups[idx].order = data.groups[idx + 1].order;
+                data.groups[idx + 1].order = temp;
+                data.groups.sort((a, b) => a.order - b.order);
+                saveData(); render();
+            }
+        }
+
+        // SIDEBAR
+        function saveSidebarTitle(newTitle) {
+            const taskId = document.getElementById('sidebar-task-id').value;
+            const task = data.tasks.find(t => t.id === taskId);
+            if (task && newTitle.trim()) {
+                task.title = newTitle.trim();
+                saveData();
+                render();
+            } else {
+                render();
+            }
+        }
+
+        function openSidebar(taskId) {
+            document.getElementById('sidebar').classList.remove('hidden');
+            document.getElementById('sidebar-task-id').value = taskId;
+
+            const task = data.tasks.find(t => t.id === taskId);
+            if (task) {
+                document.getElementById('sidebar-title').innerText = task.title;
+                document.getElementById('sidebar-created').innerText = new Date(task.createdAt).toLocaleString();
+
+                const tagsHtml = task.tags.map(tag => {
+                    const style = getTagStyle(tag);
+                    return `
+                    <span class="tag" style="color: ${style.c}; background: ${style.bg}; border: 1px solid transparent;" title="Filter by tag: ${tag}">
+                        ${tag}
+                        <span class="remove-tag" style="color: inherit;" onclick="event.stopPropagation(); removeTaskTag('${task.id}', '${tag}')" title="Remove tag">&times;</span>
+                    </span>
+                    `;
+                }).join('');
+
+                const stStyle = getTagStyle(task.status);
+                const statusHtml = `
+                    <div class="status-dropdown-container" onclick="event.stopPropagation()">
+                        <span class="tag status-tag" style="color: ${stStyle.c}; background: ${stStyle.bg}; border-color: ${stStyle.b};" title="Status: ${task.status} (Click to change)" onclick="toggleStatusMenu(event, 'sidebar-${task.id}')">${task.status}</span>
+                        <div class="status-menu hidden" id="status-menu-sidebar-${task.id}">
+                            ${data.statuses.map(s => `
+                            <div class="status-item" style="display: flex; justify-content: space-between; align-items: center;">
+                                <span style="flex: 1;" onclick="setTaskStatus('${task.id}', '${s}')">${s}</span>
+                                <span style="color: var(--danger); font-weight: bold; padding-left: 0.5rem;" onclick="event.stopPropagation(); removeStatus('${s}')" title="Delete Status">&times;</span>
+                            </div>`).join('')}
+                            <div class="status-divider"></div>
+                            <input type="text" class="status-new-input" placeholder="New Status..." onkeydown="if(event.key==='Enter') addNewStatusUI('${task.id}', event)">
+                        </div>
+                    </div>
+                `;
+
+                document.getElementById('sidebar-meta-tags').innerHTML = `
+                    <div style="display: flex; align-items: center; width: 100%; justify-content: space-between; gap: 1rem;">
+                        <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 0.4rem;">
+                            ${tagsHtml}
+                            <span class="tag tag-add" id="tag-add-sidebar-${task.id}" title="Add a new tag" onclick="revealTagInput('sidebar-${task.id}')">+</span>
+                            <input type="text" class="hidden inline-tag-input" id="tag-input-sidebar-${task.id}" placeholder="Tag..." title="Type tag name and press Enter"
+                               onblur="addTagFromInput('${task.id}', this.value)" 
+                               onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur()} else if(event.key==='Escape'){this.value='';this.blur()}">
+                        </div>
+                        ${statusHtml}
+                    </div>
+                `;
+
+                const descStr = task.description || '';
+                document.getElementById('sidebar-desc-display').innerHTML = parseMarkdown(descStr) || '<em style="color:var(--text-muted)">No description. Click to add one.</em>';
+                document.getElementById('sidebar-desc-edit').value = descStr;
+
+                document.getElementById('sidebar-desc-display').classList.remove('hidden');
+                document.getElementById('sidebar-desc-edit').classList.add('hidden');
+            }
+
+            const btn = document.getElementById('task-delete-btn');
+            btn.innerText = 'Delete Task';
+        }
+
+        function closeSidebar() {
+            document.getElementById('sidebar').classList.add('hidden');
+        }
+
+        function toggleDescriptionEdit() {
+            const display = document.getElementById('sidebar-desc-display');
+            const edit = document.getElementById('sidebar-desc-edit');
+
+            display.classList.add('hidden');
+            edit.classList.remove('hidden');
+            edit.focus();
+        }
+
+        function saveDescription() {
+            const taskId = document.getElementById('sidebar-task-id').value;
+            const newDesc = document.getElementById('sidebar-desc-edit').value;
+
+            const task = data.tasks.find(t => t.id === taskId);
+            if (task) {
+                if (task.description !== newDesc) {
+                    task.description = newDesc;
+                    saveData();
+                }
+                document.getElementById('sidebar-desc-display').innerHTML = parseMarkdown(newDesc) || '<em style="color:var(--text-muted)">No description. Click to add one.</em>';
+            }
+
+            document.getElementById('sidebar-desc-display').classList.remove('hidden');
+            document.getElementById('sidebar-desc-edit').classList.add('hidden');
+        }
+
+        // TASKS
+        function saveTaskTitle(taskId, newTitle) {
+            const task = data.tasks.find(t => t.id === taskId);
+            if (task && newTitle.trim()) {
+                task.title = newTitle.trim();
+                saveData();
+                render();
+            } else {
+                render(); // revert
+            }
+        }
+
+        function removeTaskTag(taskId, tag) {
+            const task = data.tasks.find(t => t.id === taskId);
+            if (task) {
+                task.tags = task.tags.filter(t => t !== tag);
+                saveData();
+                render();
+            }
+        }
+
+        function revealTagInput(taskId) {
+            const input = document.getElementById('tag-input-' + taskId);
+            const addBtn = document.getElementById('tag-add-' + taskId);
+            if (input && addBtn) {
+                addBtn.classList.add('hidden');
+                input.classList.remove('hidden');
+                input.focus();
+            }
+        }
+
+        function addTagFromInput(taskId, newTag) {
+            const task = data.tasks.find(t => t.id === taskId);
+            if (task && newTag.trim() && !task.tags.includes(newTag.trim())) {
+                task.tags.push(newTag.trim());
+                saveData();
+            }
+            render();
+        }
+
+        // Status Dropdown Logic
+        function closeAllStatusMenus() {
+            document.querySelectorAll('.status-menu').forEach(el => el.classList.add('hidden'));
+        }
+
+        function toggleStatusMenu(e, taskId) {
+            e.stopPropagation();
+            closeAllStatusMenus();
+            const menu = document.getElementById('status-menu-' + taskId);
+            if (menu) menu.classList.remove('hidden');
+        }
+
+        function setTaskStatus(taskId, newStatus) {
+            const task = data.tasks.find(t => t.id === taskId);
+            if (task) {
+                task.status = newStatus;
+                saveData();
+                render();
+            }
+        }
+
+        function removeStatus(status) {
+            if (data.statuses.length <= 1) {
+                showToast("Project must have at least one status.");
+                return;
+            }
+            const inUse = data.tasks.some(t => t.status === status);
+            if (inUse) {
+                showToast(`Cannot remove "${status}" - it is currently in use.`, 'warning');
+                return;
+            }
+            data.statuses = data.statuses.filter(s => s !== status);
+            saveData();
+            render();
+            showToast(`Status "${status}" removed.`, 'success');
+        }
+
+        function addNewStatusUI(taskId, e) {
+            const newStatus = e.target.value.trim();
+            if (!newStatus) return;
+
+            if (!data.statuses.includes(newStatus)) {
+                data.statuses.push(newStatus);
+            }
+            const task = data.tasks.find(t => t.id === taskId);
+            if (task) {
+                task.status = newStatus;
+                saveData();
+                render();
+            }
+        }
+
+        // Ghosts
+        function addGhostTask(groupId, status) {
+            const newId = uuidv4();
+            data.tasks.push({
+                id: newId,
+                title: "New Task",
+                status: status,
+                groupId: groupId,
+                tags: [],
+                description: "",
+                createdAt: new Date().toISOString(),
+                order: data.tasks.length
+            });
+            saveData();
+            render();
+
+            setTimeout(() => {
+                const titleEl = document.querySelector(`[data-id="${newId}"] .task-title`);
+                if (titleEl) {
+                    titleEl.focus();
+                    document.execCommand('selectAll', false, null);
+                }
+            }, 0);
+        }
+
+        let pendingDeleteTask = null;
+        function deleteSidebarTask() {
+            const id = document.getElementById('sidebar-task-id').value;
+            if (!id) return;
+
+            if (pendingDeleteTask !== id) {
+                pendingDeleteTask = id;
+                const btn = document.getElementById('task-delete-btn');
+                const origText = btn.innerText;
+                btn.innerText = 'Click to confirm';
+                setTimeout(() => {
+                    pendingDeleteTask = null;
+                    if (document.getElementById('sidebar-task-id').value === id) btn.innerText = origText;
+                }, 3000);
+                return;
+            }
+
+            pendingDeleteTask = null;
+            data.tasks = data.tasks.filter(t => t.id !== id);
+            saveData();
+            closeSidebar();
+            render();
+            showToast("Task deleted.", "info");
+        }
+
+        // --- QUERY LOGIC ---
+        function getFilteredTasks() {
+            const search = els.searchInput.value.toLowerCase();
+            const fromDate = els.filterDateFrom.value;
+            const toDate = els.filterDateTo.value;
+            const tagsFilter = els.filterTags.value.toLowerCase().split(',').map(t => t.trim()).filter(t => t);
+
+            return data.tasks.filter(t => {
+                // Search matches title OR tags
+                if (search && !t.title.toLowerCase().includes(search) && !t.tags.some(tag => tag.toLowerCase().includes(search))) {
+                    return false;
+                }
+
+                const dateStr = t.createdAt.slice(0, 10);
+                if (fromDate && dateStr < fromDate) return false;
+                if (toDate && dateStr > toDate) return false;
+
+                if (tagsFilter.length > 0) {
+                    // Must include ALL filtered tags (AND logic based on spec)
+                    if (!tagsFilter.every(ft => t.tags.some(tag => tag.toLowerCase().includes(ft)))) return false;
+                }
+
+                return true;
+            }).sort((a, b) => a.order - b.order);
+        }
+
+        // --- RENDER ---
+        function render() {
+            els.title.innerText = data.title;
+            document.title = `${data.title} | Tasks`;
+            els.workspace.innerHTML = '';
+            els.workspace.className = 'workspace ' + (currentView === 'kanban' ? 'kanban-board' : 'list-view');
+
+            const tasks = getFilteredTasks();
+
+            data.groups.sort((a, b) => a.order - b.order);
+
+            data.groups.forEach((group, groupIndex) => {
+                const groupEl = document.createElement('div');
+                groupEl.className = currentView === 'kanban' ? 'kanban-group' : 'list-group';
+                groupEl.dataset.groupId = group.id;
+
+                let html = `
+                <div class="kanban-group-header">
+                    <span class="editable-text" data-group="${group.id}" contenteditable="true" spellcheck="false" onblur="saveGroupName('${group.id}', this.innerText)" onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur();}">${group.name}</span>
+                    <button style="padding: 0.2rem 0.5rem; font-size: 0.8rem; background: transparent;" onclick="moveGroupUp('${group.id}')" title="Move Group Up">↑</button>
+                    <button style="padding: 0.2rem 0.5rem; font-size: 0.8rem; background: transparent;" onclick="moveGroupDown('${group.id}')" title="Move Group Down">↓</button>
+                    <button style="padding: 0.2rem 0.5rem; font-size: 0.8rem; background: transparent; color: var(--danger)" onclick="deleteGroup('${group.id}')" title="Delete Group">×</button>
+                </div>
+            `;
+
+                if (currentView === 'kanban') {
+                    html += `<div class="kanban-columns">`;
+                    data.statuses.forEach(status => {
+                        const statusTasks = tasks.filter(t => t.groupId === group.id && t.status === status);
+                        html += `
+                        <div class="kanban-column" draggable="true" 
+                             ondragstart="dragStatus(event, '${status}')" 
+                             ondragenter="if(draggedStatus) handleDragEnter(event, 'status-drag-over')"
+                             ondragleave="if(draggedStatus) handleDragLeave(event, 'status-drag-over')"
+                             ondragover="event.preventDefault()" 
+                             ondrop="dropStatus(event, '${status}')"
+                             data-status="${status}" data-group="${group.id}">
+                            <div class="column-header">
+                                <span>${status}</span>
+                                <span>${statusTasks.length}</span>
+                            </div>
+                            <div class="task-list" 
+                                 ondragenter="if(draggedTaskId) handleDragEnter(event, 'drag-over')"
+                                 ondragleave="if(draggedTaskId) handleDragLeave(event, 'drag-over')"
+                                 ondragover="allowTaskDrop(event)" 
+                                 ondrop="dropTask(event, '${group.id}', '${status}')">
+                                ${statusTasks.map(t => renderTaskCard(t, 'kanban')).join('')}
+                                <div class="ghost-card" onclick="addGhostTask('${group.id}', '${status}')">+ Add Task</div>
+                            </div>
+                        </div>
+                    `;
+                    });
+                    html += `</div>`;
+                } else {
+                    const groupTasks = tasks.filter(t => t.groupId === group.id);
+                    html += `
+                    <div class="task-list" 
+                         ondragenter="if(draggedTaskId) handleDragEnter(event, 'drag-over')"
+                         ondragleave="if(draggedTaskId) handleDragLeave(event, 'drag-over')"
+                         ondragover="allowTaskDrop(event)" 
+                         ondrop="dropTask(event, '${group.id}', null)">
+                        ${groupTasks.map(t => renderTaskCard(t, 'list')).join('')}
+                        <div class="ghost-task-item" onclick="addGhostTask('${group.id}', '${data.statuses[0]}')">+ Add Task</div>
+                    </div>
+                `;
+                }
+
+                groupEl.innerHTML = html;
+                els.workspace.appendChild(groupEl);
+            });
+
+            // Update Sidebar if open
+            const sidebarEl = document.getElementById('sidebar');
+            const sidebarTaskId = document.getElementById('sidebar-task-id')?.value;
+            if (sidebarEl && !sidebarEl.classList.contains('hidden') && sidebarTaskId) {
+                openSidebar(sidebarTaskId);
+            }
+
+            // Ghost Group button at the very bottom
+            const ghostGroupEl = document.createElement('div');
+            ghostGroupEl.className = 'ghost-group';
+            ghostGroupEl.onclick = addGroup;
+            ghostGroupEl.innerText = '+ Add Group';
+            els.workspace.appendChild(ghostGroupEl);
+
+            // Drag attachments
+            document.querySelectorAll('.task-card, .task-item').forEach(card => {
+                card.addEventListener('dragstart', e => dragTask(e, card.dataset.id));
+            });
+        }
+
+        function renderTaskCard(t, viewType) {
+            const tagsHtml = t.tags.map(tag => {
+                const style = getTagStyle(tag);
+                return `
+                <span class="tag" style="color: ${style.c}; background: ${style.bg}; border: 1px solid transparent;" title="Tag: ${tag}">
+                    ${tag}
+                    <span class="remove-tag" style="color: inherit;" onclick="event.stopPropagation(); removeTaskTag('${t.id}', '${tag}')" title="Remove tag">&times;</span>
+                </span>
+                `;
+            }).join('');
+
+            const stStyle = getTagStyle(t.status);
+            const statusHtml = `
+                <div class="status-dropdown-container" onclick="event.stopPropagation()">
+                    <span class="tag status-tag" style="color: ${stStyle.c}; background: ${stStyle.bg}; border-color: ${stStyle.b};" title="Status: ${t.status} (Click to change)" onclick="toggleStatusMenu(event, '${t.id}')">${t.status}</span>
+                    <div class="status-menu hidden" id="status-menu-${t.id}">
+                        ${data.statuses.map(s => `
+                        <div class="status-item" style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="flex: 1;" onclick="setTaskStatus('${t.id}', '${s}')">${s}</span>
+                            <span style="color: var(--danger); font-weight: bold; padding-left: 0.5rem;" onclick="event.stopPropagation(); removeStatus('${s}')" title="Delete Status">&times;</span>
+                        </div>`).join('')}
+                        <div class="status-divider"></div>
+                        <input type="text" class="status-new-input" placeholder="New Status..." onkeydown="if(event.key==='Enter') addNewStatusUI('${t.id}', event)">
+                    </div>
+                </div>
+            `;
+
+            return `
+            <div class="${viewType === 'kanban' ? 'task-card' : 'task-item'}" draggable="true" data-id="${t.id}" onclick="openSidebar('${t.id}')">
+                <div class="task-title" contenteditable="true" spellcheck="false" 
+                     onblur="saveTaskTitle('${t.id}', this.innerText)" 
+                     onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur();}">${t.title}</div>
+                ${viewType === 'list' ? '' : ''}
+                <div class="task-tags" style="display: flex; align-items: center; ${viewType === 'kanban' ? 'width: 100%;' : 'flex-shrink: 0;'} justify-content: flex-end; gap: 0.4rem;">
+                    <div style="display: flex; flex-wrap: wrap; gap: 0.35rem;" onclick="event.stopPropagation()">
+                        ${tagsHtml}
+                        <span class="tag tag-add" id="tag-add-${t.id}" title="Add a new tag" onclick="revealTagInput('${t.id}')">+</span>
+                        <input type="text" class="hidden inline-tag-input" id="tag-input-${t.id}" placeholder="Tag..." title="Type tag name and press Enter"
+                           onblur="addTagFromInput('${t.id}', this.value)" 
+                           onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur()} else if(event.key==='Escape'){this.value='';this.blur()}">
+                    </div>
+                    <div style="width: 2rem;"></div> <!-- Controlled Gap -->
+                    ${statusHtml}
+                </div>
+                ${viewType === 'list' ? `<span style="font-size: 0.75rem; color: var(--text-muted);">${new Date(t.createdAt).toLocaleDateString()}</span>` : `
+                <div class="task-meta">
+                    <span title="Created at">${new Date(t.createdAt).toLocaleDateString()}</span>
+                </div>
+                `}
+            </div>
+            `;
+        }
+
+        // --- DRAG AND DROP ---
+        let draggedTaskId = null;
+        let draggedStatus = null;
+
+        function dragStatus(event, status) {
+            // Only drag if clicking the header or column itself, not children like tasks
+            if (event.target.closest('.task-card')) return;
+
+            closeAllStatusMenus();
+            event.stopPropagation();
+            draggedStatus = status;
+            event.dataTransfer.setData('text/status', status);
+            event.dataTransfer.effectAllowed = 'move';
+
+            setTimeout(() => event.target.classList.add('column-dragging'), 1);
+        }
+
+        function allowStatusDrop(event) {
+            if (!draggedStatus) return;
+            event.preventDefault();
+            const col = event.target.closest('.kanban-column');
+            if (col && col.dataset.status !== draggedStatus) {
+                col.classList.add('status-drag-over');
+            }
+        }
+
+        function removeStatusDropVisuals(event) {
+            const col = event.target.closest('.kanban-column');
+            if (col) col.classList.remove('status-drag-over');
+        }
+
+        function dropStatus(event, targetStatus) {
+            if (!draggedStatus) return;
+            event.preventDefault();
+            resetDragCounter(event.currentTarget, 'status-drag-over');
+
+            if (draggedStatus !== targetStatus) {
+                const oldIdx = data.statuses.indexOf(draggedStatus);
+                const newIdx = data.statuses.indexOf(targetStatus);
+
+                data.statuses.splice(oldIdx, 1);
+                data.statuses.splice(newIdx, 0, draggedStatus);
+
+                saveData();
+                render();
+            }
+            draggedStatus = null;
+        }
+
+        function handleDragEnter(e, className) {
+            e.preventDefault();
+            const target = e.currentTarget;
+            target.dataset.dragCounter = (parseInt(target.dataset.dragCounter) || 0) + 1;
+            if (target.dataset.dragCounter == 1) {
+                target.classList.add(className);
+            }
+        }
+
+        function handleDragLeave(e, className) {
+            const target = e.currentTarget;
+            target.dataset.dragCounter = (parseInt(target.dataset.dragCounter) || 0) - 1;
+            if (target.dataset.dragCounter <= 0) {
+                target.dataset.dragCounter = 0;
+                target.classList.remove(className);
+            }
+        }
+
+        function resetDragCounter(el, className) {
+            if (el) {
+                el.dataset.dragCounter = 0;
+                el.classList.remove(className);
+            }
+        }
+
+        function dragTask(event, taskId) {
+            // Unfocus any inline editor when dragging starts
+            if (document.activeElement) document.activeElement.blur();
+            closeAllStatusMenus();
+
+            event.stopPropagation();
+            draggedTaskId = taskId;
+            event.dataTransfer.setData('text/plain', taskId);
+            event.dataTransfer.effectAllowed = 'move';
+
+            setTimeout(() => event.target.classList.add('dragging'), 1);
+        }
+
+        function allowTaskDrop(event) {
+            if (!draggedTaskId) return;
+            event.preventDefault();
+            event.dataTransfer.dropEffect = 'move';
+        }
+
+        function dropTask(event, groupId, status) {
+            event.preventDefault();
+            resetDragCounter(event.currentTarget, 'drag-over');
+
+            let taskId = draggedTaskId;
+            if (!taskId) {
+                taskId = event.dataTransfer.getData('text/plain');
+            }
+            if (!taskId) return; // Drop wasn't a task
+
+            const task = data.tasks.find(t => t.id === taskId);
+            if (task) {
+                task.groupId = groupId;
+                if (status) task.status = status;
+
+                // Targeting nearest card but avoid ghosts
+                const dropTargetCard = event.target.closest('.task-card, .task-item');
+                if (dropTargetCard && !dropTargetCard.classList.contains('ghost-card') && !dropTargetCard.classList.contains('ghost-task-item')) {
+                    const targetId = dropTargetCard.dataset.id;
+                    const targetTask = data.tasks.find(t => t.id === targetId);
+
+                    if (targetTask && targetTask.id !== task.id) {
+                        const droppedIndex = data.tasks.indexOf(task);
+                        const targetIndex = data.tasks.indexOf(targetTask);
+
+                        data.tasks.splice(droppedIndex, 1);
+                        data.tasks.splice(data.tasks.indexOf(targetTask), 0, task);
+                    }
+                } else {
+                    const droppedIndex = data.tasks.indexOf(task);
+                    data.tasks.splice(droppedIndex, 1);
+                    data.tasks.push(task);
+                }
+
+                data.tasks.forEach((t, i) => t.order = i);
+
+                saveData();
+                render();
+            }
+            draggedTaskId = null;
+        }
+
+        document.addEventListener('dragend', (e) => {
+            if (e.target.classList) {
+                e.target.classList.remove('dragging');
+                e.target.classList.remove('group-dragging');
+                e.target.classList.remove('column-dragging');
+            }
+            document.querySelectorAll('.task-list').forEach(l => {
+                resetDragCounter(l, 'drag-over');
+            });
+            document.querySelectorAll('.kanban-column').forEach(c => {
+                resetDragCounter(c, 'status-drag-over');
+            });
+            draggedTaskId = null;
+            draggedStatus = null;
+        });
+
+        // --- MARKDOWN IO ---
+        function exportMarkdown() {
+            let md = `# ${data.title}\n\n`;
+
+            data.groups.sort((a, b) => a.order - b.order).forEach(group => {
+                md += `## ${group.name}\n\n`;
+
+                const groupTasks = data.tasks
+                    .filter(t => t.groupId === group.id)
+                    .sort((a, b) => a.order - b.order);
+
+                groupTasks.forEach(t => {
+                    const tagsStr = t.tags.length ? ' ' + t.tags.map(tag => `#${tag}`).join(' ') : '';
+                    md += `- [${t.status}] ${t.title}${tagsStr}\n`;
+                    if (t.description) {
+                        const descLines = t.description.split('\n').map(l => `    > ${l}`).join('\n');
+                        md += `${descLines}\n`;
+                    }
+                });
+                md += `\n`;
+            });
+
+            const blob = new Blob([md], { type: 'text/markdown' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${data.title.toLowerCase().replace(/\s+/g, '-')}.md`;
+            a.click();
+        }
+
+        function handleFileImport(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                importMarkdownString(e.target.result);
+                event.target.value = '';
+            };
+            reader.readAsText(file);
+        }
+
+        function importMarkdownString(md) {
+            if (!md || !md.trim()) return;
+
+            const lines = md.split('\n');
+
+            let newData = {
+                title: "Imported Project",
+                statuses: [],
+                groups: [],
+                tasks: [],
+                tagColors: {}
+            };
+
+            let currentSection = '';
+            let currentGroup = null;
+
+            for (let rawLine of lines) {
+                const line = rawLine.trim();
+                if (!line && !rawLine.startsWith('    > ')) continue;
+
+                if (line.startsWith('# ')) {
+                    newData.title = line.substring(2).trim();
+                } else if (line.startsWith('## ')) {
+                    currentSection = 'tasks';
+                    const groupName = line.substring(3).trim();
+                    currentGroup = { id: uuidv4(), name: groupName, order: newData.groups.length };
+                    newData.groups.push(currentGroup);
+                } else if (line.startsWith('- ')) {
+                    if (currentSection === 'tasks' && currentGroup) {
+                        const taskMatch = line.match(/-\s+\[(.*?)\]\s+(.*?)((?:\s+#[a-zA-Z0-9_\-]+)*)$/);
+                        if (taskMatch) {
+                            const status = taskMatch[1].trim();
+                            const title = taskMatch[2].trim();
+                            const tagsStr = taskMatch[3] || '';
+                            const tags = Array.from(tagsStr.matchAll(/#([a-zA-Z0-9_\-]+)/g)).map(m => m[1]);
+
+                            // Add status if currently unknown
+                            if (!newData.statuses.includes(status)) {
+                                newData.statuses.push(status);
+                            }
+
+                            newData.tasks.push({
+                                id: uuidv4(),
+                                title,
+                                status,
+                                groupId: currentGroup.id,
+                                tags,
+                                description: "",
+                                createdAt: new Date().toISOString(),
+                                order: newData.tasks.length
+                            });
+                        }
+                    }
+                } else if (rawLine.startsWith('    > ')) {
+                    if (currentSection === 'tasks' && newData.tasks.length > 0) {
+                        const lastTask = newData.tasks[newData.tasks.length - 1];
+                        const cleanDesc = rawLine.substring(6).replace(/\r$/, '');
+                        lastTask.description = (lastTask.description ? lastTask.description + '\n' : '') + cleanDesc;
+                    }
+                }
+            }
+
+            if (newData.groups.length === 0) {
+                newData.groups.push({ id: uuidv4(), name: "Main", order: 0 });
+            }
+            if (newData.statuses.length === 0) {
+                newData.statuses = ["TODO", "In Progress", "Done"];
+            }
+
+            const pid = uuidv4();
+            localStorage.setItem(`taskman-data-${pid}`, JSON.stringify(newData));
+
+            let projects = JSON.parse(localStorage.getItem('taskman-projects') || '[]');
+            projects.push({ id: pid, title: newData.title });
+            localStorage.setItem('taskman-projects', JSON.stringify(projects));
+
+            // Automatically open this newly imported project in a new window/tab!
+            window.open(`?p=${pid}`, '_blank');
+        }
+
+        // --- BOOTSTRAP ---
+        const activeTheme = sessionStorage.getItem('taskman-theme') || localStorage.getItem('taskman-theme');
+        if (activeTheme === 'light') {
+            document.body.classList.add('light-theme');
+            document.getElementById('theme-toggle').innerText = '🌙';
+        }
+
+        const activeView = sessionStorage.getItem('taskman-view') || localStorage.getItem('taskman-view');
+        if (activeView === 'list') {
+            currentView = 'list';
+        }
+        updateViewToggle();
+        loadData();
+
+        // Sidebar Resizer
+        const sidebarResizer = document.getElementById('sidebar-resizer');
+        const _sidebarEl = document.getElementById('sidebar');
+        let isResizingSidebar = false;
+
+        if (sidebarResizer && _sidebarEl) {
+            sidebarResizer.addEventListener('mousedown', (e) => {
+                isResizingSidebar = true;
+                document.body.style.cursor = 'ew-resize';
+                document.body.style.userSelect = 'none';
+            });
+            document.addEventListener('mousemove', (e) => {
+                if (!isResizingSidebar) return;
+                const newWidth = document.body.clientWidth - e.clientX;
+                if (newWidth > 250 && newWidth < 800) {
+                    _sidebarEl.style.width = newWidth + 'px';
+                }
+            });
+            document.addEventListener('mouseup', () => {
+                if (isResizingSidebar) {
+                    isResizingSidebar = false;
+                    document.body.style.cursor = '';
+                    document.body.style.userSelect = '';
+                }
+            });
+        }
+    </script>
+</body>
+
+</html>
