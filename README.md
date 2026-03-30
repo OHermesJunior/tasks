@@ -18,6 +18,7 @@ Live here: https://ohermesjunior.github.io/tasks
 - Basic Markdown formatting support for task descriptions.
 - Dark/Light theme.
 - LocalStorage, you can close it and not lose anything.
+- Can be installed as a PWA, but it's not necessary.
 
 I built it mostly because there was no alternative I liked.
 
